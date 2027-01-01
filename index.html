@@ -4,23 +4,28 @@
 <meta charset="utf-8">
 <title>真實向遊戲公司發表</title>
 <style>
-  body { 
-    margin: 0; height: 100vh; background: #121a24; color: #f4f1ea; 
-    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    overflow: hidden;
-  }
-  #deck { width: 80vw; height: 45vw; background: #1b2735; border: 2px solid #2b3f57; border-radius: 20px; position: relative; padding: 60px; box-sizing: border-box; }
+  body { margin: 0; height: 100vh; background: #0f172a; color: #f1f5f9; font-family: "PingFang TC", sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+  #deck { width: 90vw; height: 80vh; background: #1e293b; border: 1px solid #334155; border-radius: 12px; position: relative; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; }
+  #pages { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
   .page { display: none; height: 100%; flex-direction: column; justify-content: center; }
   .page.active { display: flex; }
-  h1 { font-size: 64px; color: #f3d36b; margin: 0 0 30px; }
-  h2 { font-size: 48px; color: #8adcff; margin: 0 0 30px; }
-  p { font-size: 32px; line-height: 1.8; color: #b3bdc8; }
-  .page-num { position: absolute; top: 30px; right: 40px; font-size: 20px; color: #7d8894; }
-  .progress-bar { position: absolute; bottom: 0; left: 0; height: 6px; background: #8adcff; transition: width 0.3s; }
-  .nav { position: absolute; bottom: 30px; right: 40px; display: flex; gap: 10px; }
-  button { padding: 8px 16px; cursor: pointer; background: #2b3f57; color: white; border: none; border-radius: 4px; }
-  button:hover { background: #3b5574; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+  h1 { font-size: 56px; color: #fbbf24; margin: 0 0 10px; text-align: center; }
+  .tagline { text-align: center; color: #38bdf8; font-size: 24px; margin-bottom: 40px; }
+  h2 { font-size: 32px; color: #38bdf8; margin: 0 0 20px; }
+  p { font-size: 22px; line-height: 1.5; color: #94a3b8; margin: 10px 0; }
+  .card { background: #0f172a; padding: 20px; border-radius: 8px; border: 1px solid #334155; }
+  .card ul { margin: 10px 0; padding-left: 20px; font-size: 18px; }
+  .badge { display: inline-block; background: #065f46; color: #34d399; padding: 2px 8px; border-radius: 4px; font-size: 12px; margin-bottom: 5px; }
+  .nav { position: absolute; bottom: 20px; right: 20px; display: flex; gap: 10px; }
+  button { padding: 8px 16px; cursor: pointer; background: #334155; color: white; border: none; border-radius: 4px; }
+  .page-num { position: absolute; top: 10px; right: 20px; font-size: 14px; color: #64748b; }
+  .progress-bar { position: absolute; bottom: 0; left: 0; height: 4px; background: #38bdf8; transition: width 0.3s; }
+  .img-box { height: 300px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
+  .img-box img { width: 100%; height: 100%; object-fit: contain; border: 1px solid #334155; border-radius: 4px; }
+  #fullView { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 100; }
+  #fullView img { max-width: 90%; max-height: 90%; }
 </style>
 </head>
 <body>
@@ -28,19 +33,35 @@
 <div id="deck">
   <div class="page-num" id="pageNum">1 / 7</div>
   <div id="pages">
-    <div class="page active"><h1>真實向遊戲公司</h1><p>堅持遊戲真實感，做不脫戲的體驗。</p></div>
-    <div class="page"><h2>起心動念</h2><p>單純好玩，想做真正符合真實感的遊戲。</p></div>
-    <div class="page"><h2>核心優勢</h2><p>對遊戲真實性的堅持，拒絕脫戲與敷衍的系統。</p></div>
-    <div class="page"><h2>目標客群</h2><p>常在討論區在意真實感的玩家，習慣看真實向整理影片的人。</p></div>
-    <div class="page"><h2>人機分工</h2><p>AI 協助製作，我親自審核，確保方向符合玩家需求。</p></div>
-    <div class="page"><h2>驗收標準</h2><p>系統無 bug 且遊戲順暢運行，不做無用的炫技功能。</p></div>
-    <div class="page"><h2>結尾</h2><p>配合玩家真正的需求，做真實好玩的遊戲。</p></div>
+    <div class="page active" style="align-items:center;">
+        <h1>真實向遊戲公司</h1>
+        <div class="tagline">一人 AI 團隊｜W10 接手復盤</div>
+    </div>
+    <div class="page"><h2>起心動念</h2><div class="card"><p>遊戲玩家常踩雷設定灌水，導致試玩浪費時間。用 60 秒拆解盲點，提供真實判斷準則。<br><small style="color:#64748b">驗證指標：預期目標單集完播率 > 40%、留言區真實度討論數。</small></p></div></div>
+    <div class="page"><h2>目標客群</h2><div class="grid"><div class="card"><h3>受眾群體</h3><p>在遊戲版吐槽、在 YT 搜尋真實整理的硬派玩家。</p></div><div class="card"><h3>核心痛點</h3><p>設定灌水、物理失真、規則不符實際宣傳。</p></div></div></div>
+    <div class="page"><h2>人機分工與驗收</h2><div class="grid">
+      <div class="card"><span class="badge">AI 執行</span><p>分鏡拆解、初稿整理、編碼檢查。</p></div>
+      <div class="card"><span class="badge">老闆拍板</span><p>真實性驗收 (PASS/FAIL)、內容紅線審查、最終發布。</p></div>
+    </div></div>
+    <div class="page"><h2>責任邊界與技術復盤</h2><div class="grid">
+      <div class="card"><h3>真實踩坑</h3><p style="font-size:16px;">1. Win cp950 編碼截斷<br>2. Paperclip spawn npm ENOENT<br>3. 醫療水印：若出片含頁尾殘留醫療字眼，需重跑清理，否則影響主題一致性。</p></div>
+      <div class="card"><h3>決策</h3><p>「保留簽核概念、不硬養會卡流程的工具」。</p></div>
+    </div></div>
+    <div class="page"><h2>實測成果</h2><div class="grid">
+      <div class="card"><h3>成片數據</h3><p>形態：card-steps<br>規格：1080×1920 / 53.35 秒<br>結果：VERDICT: PASS</p></div>
+      <div class="img-box" onclick="showFull(this.querySelector('img').src)">
+        <img src="audit.png" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%2364748b%22>audit.png 缺失</text></svg>'">
+        <img src="preview.png" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%2364748b%22>preview.png 缺失</text></svg>'">
+      </div>
+    </div></div>
+    <div class="page"><h2>下一步計畫</h2><div class="grid-3">
+      <div class="card"><h3>1. 標準化</h3><p>補齊 PASS/FAIL 驗收基準。</p></div>
+      <div class="card"><h3>2. 工具鏈優化</h3><p>跨平台穩定後，再導簽核流程。</p></div>
+      <div class="card"><h3>3. 內容深耕</h3><p>擴充真實向評測內容。</p></div>
+    </div></div>
   </div>
   <div class="progress-bar" id="progressBar" style="width: 14.28%;"></div>
-  <div class="nav">
-    <button onclick="prev()">上一頁</button>
-    <button onclick="next()">下一頁</button>
-  </div>
+  <div class="nav"><button onclick="prev()">上一頁</button><button onclick="next()">下一頁</button></div>
 </div>
 
 <script>
@@ -48,21 +69,16 @@
   const pages = document.querySelectorAll('.page');
   const pageNum = document.getElementById('pageNum');
   const progressBar = document.getElementById('progressBar');
+  function showFull(src) { document.getElementById('fullImg').src = src; document.getElementById('fullView').style.display = 'flex'; }
   
-  function update() {
-    pages.forEach((p, i) => p.classList.toggle('active', i === current));
+  function update() { 
+    pages.forEach((p, i) => p.classList.toggle('active', i === current)); 
     pageNum.innerText = (current + 1) + " / 7";
     progressBar.style.width = ((current + 1) / 7 * 100) + "%";
   }
-  
   function next() { if(current < 6) { current++; update(); } }
   function prev() { if(current > 0) { current--; update(); } }
-  
-  document.addEventListener('keydown', (e) => {
-    if(e.key === 'ArrowRight') next();
-    if(e.key === 'ArrowLeft') prev();
-  });
+  document.addEventListener('keydown', (e) => { if(e.key === 'ArrowRight') next(); if(e.key === 'ArrowLeft') prev(); });
 </script>
-
 </body>
 </html>
